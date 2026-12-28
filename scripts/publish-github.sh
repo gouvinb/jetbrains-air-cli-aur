@@ -10,4 +10,4 @@ MSG="${1:-$DEFAULT_MSG}"
 git add .
 
 git commit -m "$MSG"
-git push aur master
+git push origin main
