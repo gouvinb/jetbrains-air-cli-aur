@@ -9,17 +9,14 @@ pkgver=$(sed -n 's/^pkgver=//p' PKGBUILD)
 pkgrel=$(sed -n 's/^pkgrel=//p' PKGBUILD)
 msg="${1:-Bump version to ${pkgver}-${pkgrel}}"
 
-# .SRCINFO doit correspondre au PKGBUILD
 if ! makepkg --printsrcinfo | cmp -s - .SRCINFO; then
     echo "error: .SRCINFO is outdated, run: makepkg --printsrcinfo > .SRCINFO" >&2
     exit 1
 fi
 
-# Récupère l'historique AUR (échoue si le paquet n'existe pas encore)
 git fetch aur || echo "warning: aur fetch failed (first publish?)" >&2
 parent=$(git rev-parse --verify -q refs/remotes/aur/master || true)
 
-# Index temporaire : uniquement les fichiers whitelistés
 tmp_index=$(mktemp -u)
 trap 'rm -f "$tmp_index"' EXIT
 export GIT_INDEX_FILE="$tmp_index"
