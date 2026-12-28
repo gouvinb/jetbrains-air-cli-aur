@@ -8,13 +8,8 @@ if [ "$(git branch --show-current)" != "main" ]; then
     exit 1
 fi
 
-if [ -n "$(git status --porcelain)" ]; then
-    echo "error: working tree is not clean, commit first" >&2
-    exit 1
-fi
-
 echo "==> Pushing to GitHub (origin)"
-git push origin main
+./scripts/publish-github.sh "$@"
 
 echo "==> Publishing to AUR"
 ./scripts/publish-aur.sh "$@"
