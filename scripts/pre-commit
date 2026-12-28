@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Should be linked to '.git/hooks/' directory with :
+#     ln -s "$(git rev-parse --show-toplevel 2>/dev/null)/scripts/pre-commit" .git/hooks/pre-commit
+
+if ! repo_root=$(git rev-parse --show-toplevel 2>/dev/null); then
+    exit 1
+fi
+cd "$repo_root" || exit 1
+
+./scripts/git_hook_pre-commit.nu

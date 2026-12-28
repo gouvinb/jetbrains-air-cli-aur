@@ -1,0 +1,9 @@
+*.bak
+*~
+
+pkg/
+src/
+*.pkg.tar.*
+
+air-cli_*_linux_*.tar.gz
+jetbrains-air-cli-bin-*.pkg.tar.*
