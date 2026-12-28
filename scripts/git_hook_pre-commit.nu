@@ -11,21 +11,21 @@ def "path is_file" []: oneof<string, list<string>> -> oneof<bool, list<bool>> {
 }
 
 def check_external_commands [] {
-    ['namcap' 'makepkg' 'updpkgsums'] | filter {|cmd|
+    ['namcap' 'makepkg' 'updpkgsums'] | where {|cmd|
         which $cmd | is-empty
     }
 }
 
 def check_critical_files_missings [] {
-    ['PKGBUILD' 'LICENSE' '.SRCINFO'] | filter {|file|
+    ['PKGBUILD' 'LICENSE' '.SRCINFO'] | where {|file|
         ($file | path exists) == false
     }
 }
 
 def check_critical_files_type_wrong [] {
-    ['PKGBUILD' 'LICENSE' '.SRCINFO'] | filter {|file|
+    ['PKGBUILD' 'LICENSE' '.SRCINFO'] | where {|file|
         $file | path exists
-    } | filter {|file|
+    } | where {|file|
         ($file | path is_file) == false
     }
 }
